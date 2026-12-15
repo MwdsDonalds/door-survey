@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- PM service record. Separate from the complimentary door survey (index.html). Offline cache name door-survey-v3 must list this file. -->
+<!-- PM service record. Separate from the complimentary door survey (index.html). Offline cache name door-survey-v4 must list this file. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -76,6 +76,13 @@ fieldset.times legend{font-size:13px;font-weight:800;color:var(--muted);padding:
 .seg.fours{display:grid;grid-template-columns:1fr 1fr}
 .seg.fours button{width:100%}
 .seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg.followseg{display:grid;grid-template-columns:1fr 1fr 1fr}
+.seg.followseg button{min-height:48px}
+.seg.followseg button.on.fu-follow{background:#fff1b8;color:#171717;border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.seg.followseg button.on.fu-urgent{background:#f8d4de;color:#171717;border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.fupill{font-weight:800;font-size:13px;border-radius:6px;padding:4px 8px;border:1.5px solid #333}
+.fupill.follow{background:#fff1b8;border-color:#a68b2c;color:#171717}
+.fupill.urgent{background:#f8d4de;border-color:#a14b66;color:#171717}
 .blocklab{margin:12px 0 4px;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
 .checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 12px}
 @media(min-width:1100px){.checks{grid-template-columns:repeat(4,1fr)}}
@@ -109,6 +116,9 @@ body.showreport{background:#e7e5de}
 body.showreport #app{display:none}
 body.showreport #report{display:block}
 #rtools{position:sticky;top:0;z-index:8;background:#fff;border-bottom:3px solid var(--gold);padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#photos.on{background:var(--navy);color:#fff}
+#rkind:empty{display:none}
+#rkind{font-size:13px;font-weight:800;color:var(--navy);background:#f1f0f6;border-radius:8px;padding:6px 10px}
 #rbody{max-width:8.5in;margin:12px auto 28px;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.12)}
 #rbody .rp{border-left:14px solid var(--gold);padding:18px 18px 22px 20px;font-size:15px;line-height:1.4;color:#171717;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #rbody .rlogo{height:58px;width:auto;display:block}
@@ -150,10 +160,58 @@ body.showreport #report{display:block}
 #rbody .contact h3{margin:0 0 4px;color:#221f72;font-size:16px}
 #rbody .disc-flow{margin-top:14px;border-top:1px solid #999;padding-top:8px;font-size:12px;color:#333;break-inside:avoid;page-break-inside:avoid}
 #rbody [contenteditable]:focus{outline:2px dashed #deb408}
+#rbody .cr{padding:22px 26px 28px;color:#171717;font-size:13px;line-height:1.35;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+#rbody table.cr-brandbar{width:100%;border-collapse:collapse;border-bottom:2.5px solid var(--navy);margin:0 0 8px}
+#rbody table.cr-brandbar td{border:none;vertical-align:middle;padding:0 0 8px;background:#fff}
+#rbody .cr-logo{height:48px;width:auto;display:block}
+#rbody table.cr-brandbar td.brand{text-align:right;color:var(--navy);font-weight:700;font-size:14px;line-height:1.3}
+#rbody .cr-title{color:var(--navy);font-size:18px;font-weight:800;line-height:1.25;margin:10px 0 8px}
+#rbody table.cr-meta{width:100%;border-collapse:collapse;margin:0 0 12px}
+#rbody table.cr-meta th{background:#d4dfea;color:#171717;font-weight:700;text-align:left;padding:5px 8px;border:1px solid #9aabb8;width:18%;font-size:12px}
+#rbody table.cr-meta td{border:1px solid #9aabb8;padding:5px 8px;font-weight:700;vertical-align:top}
+#rbody .cr-summary{background:#e9eff6;border-left:4px solid var(--gold);padding:8px 12px 10px;margin:0 0 12px}
+#rbody .cr-summary h2{margin:0 0 4px;font-size:14px;color:var(--navy);font-weight:800}
+#rbody .cr-summary ul{margin:0;padding-left:18px}
+#rbody .cr-summary li{margin:3px 0}
+#rbody .cr-key{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:11px;color:#333;margin:0 0 6px}
+#rbody .cr-key .swatch{display:inline-block;width:14px;height:14px;border:1px solid #8d8d8d;background:#fff;vertical-align:-2px;margin-right:5px}
+#rbody .cr-key .swatch.follow{background:#fff1b8;border-color:#c4a84a}
+#rbody .cr-key .swatch.urgent{background:#f8d4de;border-color:#d7a3b0}
+#rbody .cr-doors-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#rbody table.cr-doors{width:100%;border-collapse:collapse;table-layout:fixed;margin:0}
+#rbody table.cr-doors th{background:#221f72;color:#fff;text-align:left;font-weight:700;padding:6px;border:1px solid #221f72;font-size:11px}
+#rbody table.cr-doors td{border:1px solid #c5c9d1;padding:5px 6px;vertical-align:top;font-size:12px;line-height:1.35;overflow-wrap:anywhere;background:#fff}
+#rbody table.cr-doors td.num{text-align:center;font-weight:800;color:var(--navy)}
+#rbody table.cr-doors tbody tr.fu-follow td{background:#fff1b8}
+#rbody table.cr-doors tbody tr.fu-urgent td{background:#f8d4de}
+#rbody .cr-sign{border:1px solid #9aabb8;padding:8px 10px;margin-top:12px;font-weight:700}
+#rbody .cr-disc{font-size:11px;color:#333;margin:8px 0 2px;line-height:1.4}
+#rbody .cr-foot{font-size:11px;color:#222;margin:0;line-height:1.4}
+#rbody .cr-photos{margin-top:18px}
+#rbody .cr-photos h2{color:var(--navy);font-size:16px;margin:0 0 8px}
+#rbody .cr-photos .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#rbody .cr-photos figure{margin:0;break-inside:avoid;page-break-inside:avoid}
+#rbody .cr-photos .frame{border:1px solid #c5c9d1;background:#f7f7f5;height:220px;display:flex;align-items:center;justify-content:center}
+#rbody .cr-photos img{max-width:100%;max-height:220px;width:auto;height:auto;object-fit:contain;display:block}
+#rbody .cr-photos figcaption{font-size:12px;margin-top:4px;color:#333}
+#rbody .cr [contenteditable]:focus{outline:2px dashed var(--gold);outline-offset:1px}
+#rbody .cr-doors th,#rbody .cr-meta th,#rbody .cr-summary,#rbody .cr-doors tbody tr.fu-follow td,#rbody .cr-doors tbody tr.fu-urgent td,#rbody .cr-key .swatch{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media(max-width:640px){
   #rbody .meta{grid-template-columns:1fr}
   #rbody .summary{grid-template-columns:repeat(2,1fr)}
   #rbody .rphotos{grid-template-columns:1fr}
+  #rbody .cr{padding:14px 12px 18px}
+  #rbody .cr-title{font-size:16px}
+  #rbody table.cr-brandbar,
+  #rbody table.cr-brandbar tbody,
+  #rbody table.cr-brandbar tr,
+  #rbody table.cr-brandbar td{display:block;width:auto}
+  #rbody table.cr-brandbar td.brand{text-align:left;font-size:14px;padding:6px 0 8px}
+  #rbody .cr-meta,#rbody .cr-meta tbody,#rbody .cr-meta tr,#rbody .cr-meta th,#rbody .cr-meta td{display:block;width:auto}
+  #rbody .cr-meta th{width:auto;border-bottom:none}
+  #rbody .cr-meta td{border-top:none}
+  #rbody .cr-doors{min-width:640px}
+  #rbody .cr-photos .grid{grid-template-columns:1fr}
 }
 @media print{
   @page{size:letter;margin:0.5in}
@@ -170,6 +228,29 @@ body.showreport #report{display:block}
   #rbody h2.sec{font-size:13pt}
   #rbody .rphotos{grid-template-columns:1fr 1fr !important}
   #rbody .ph .box{height:1.8in}
+  #rbody .cr{padding:0;font-size:9.5pt}
+  #rbody .cr-logo{height:0.46in}
+  #rbody .cr-title{font-size:13pt;margin:8pt 0 6pt}
+  #rbody table.cr-brandbar{display:table !important;width:100%}
+  #rbody table.cr-brandbar tr{display:table-row !important}
+  #rbody table.cr-brandbar td{display:table-cell !important;width:auto}
+  #rbody table.cr-brandbar td.brand{text-align:right !important;font-size:11pt;padding:0 0 8px}
+  #rbody .cr-meta,#rbody .cr-meta tbody{display:table !important;width:100%}
+  #rbody .cr-meta tr{display:table-row !important}
+  #rbody .cr-meta th,#rbody .cr-meta td{display:table-cell !important;font-size:9pt;width:auto}
+  #rbody .cr-meta th{width:18%}
+  #rbody .cr-summary{font-size:9.5pt}
+  #rbody .cr-key{font-size:8pt}
+  #rbody .cr-doors-wrap{overflow:visible !important}
+  #rbody table.cr-doors{min-width:0 !important;font-size:8.5pt}
+  #rbody table.cr-doors th,#rbody table.cr-doors td{font-size:8.5pt}
+  #rbody .cr-sign{font-size:10pt}
+  #rbody .cr-disc,#rbody .cr-foot{font-size:8pt}
+  #rbody .cr-summary,#rbody .cr-sign,#rbody table.cr-brandbar,#rbody .cr-doors tr{break-inside:avoid;page-break-inside:avoid}
+  #rbody .cr-photos{break-before:page;page-break-before:always}
+  #rbody .cr-photos .grid{grid-template-columns:1fr 1fr !important}
+  #rbody .cr-photos .frame{height:2.2in}
+  #rbody .cr-photos img{max-height:2.2in}
 }
 </style>
 </head>
@@ -187,7 +268,7 @@ body.showreport #report{display:block}
 <div class="card">
 <div class="key"><strong>Tap a check to cycle:</strong> blank &rarr; <b class="sw g">Good</b> &rarr; <b class="sw y">Watch</b> &rarr; <b class="sw p">Fix now</b> &rarr; blank</div>
 <p class="tkey">Exit device and auto operator start at <b>N/A</b> when that hardware is not on the door. Tap to score them, or cycle back to N/A.</p>
-<p class="tkey"><b>Safety hazard</b> and <b>Work done</b> are required yes or no on every door. Hazards are listed first on the client report. A photo of each door is required.</p>
+<p class="tkey"><b>Safety hazard</b> and <b>Work done</b> are required yes or no on every door. A photo of each door is required. <b>Follow-up level</b> colors that door on the client report.</p>
 <p class="disc" id="disc"></p>
 </div>
 <div class="card" id="visit">
@@ -219,7 +300,7 @@ body.showreport #report{display:block}
 </div>
 <div id="floorsum" class="card" hidden></div>
 <h2 class="secpage">Doors</h2>
-<p class="tkey">Every door is its own entry. Do not group doors. The new door keeps the previous floor and type. Exit device and auto operator start at N/A. Other checks start blank. Safety hazard, work done, and a photo are required on each door.</p>
+<p class="tkey">Every door is its own entry. Do not group doors. The new door keeps the previous floor and type. Exit device and auto operator start at N/A. Other checks start blank. Safety hazard, work done, and a photo are required on each door. Follow-up level starts at None.</p>
 <div class="card" id="findcard" hidden>
 <label class="fl">Find a door<input id="find" type="text" placeholder="Floor or door ID" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></label>
 <p class="dup" id="findnote"></p>
@@ -228,7 +309,8 @@ body.showreport #report{display:block}
 </main>
 <div class="actionbar">
 <button type="button" class="btn pri" id="add">+ Add door</button>
-<button type="button" class="btn" id="rep">Client report</button>
+<button type="button" class="btn pri" id="clientrep">Client report</button>
+<button type="button" class="btn" id="rep">Internal record</button>
 <button type="button" class="btn" id="csv">Export CSV</button>
 <button type="button" class="btn" id="json">Export JSON</button>
 <button type="button" class="btn warn" id="clear">New visit</button>
@@ -240,7 +322,9 @@ body.showreport #report{display:block}
 <div id="rtools">
 <button type="button" class="btn" id="back">Back to doors</button>
 <button type="button" class="btn pri" id="print">Print / Save as PDF</button>
-<span class="saved">Tip: tap any text in the report to edit it before printing.</span>
+<button type="button" class="btn" id="photos" hidden aria-pressed="false">Include photos</button>
+<span id="rkind"></span>
+<span class="saved" id="rtip">Tap any text to edit it before printing.</span>
 </div>
 <div id="rbody"></div>
 </div>
@@ -293,6 +377,7 @@ function normalize(s){
   d.parts=d.parts||"";
   d.reco=d.reco||"";
   d.notes=d.notes||"";
+  if(d.followUp!=="follow" && d.followUp!=="urgent") d.followUp="none";
   if(d.hazard==="yes" || d.hazard===true) d.hazard=true;
   else if(d.hazard==="no" || d.hazard===false) d.hazard=false;
   else d.hazard=null;
@@ -552,6 +637,23 @@ function workHTML(d, i){
  }
  return html+"</div>";
 }
+function followName(v){
+ if(v==="follow") return "Follow-up";
+ if(v==="urgent") return "Urgent";
+ return "None";
+}
+function followHTML(d, i){
+ var opts=[["none","None"],["follow","Follow-up"],["urgent","Urgent"]];
+ var html='<div class="seg followseg" role="group" aria-label="Follow-up level">', k, on, cls;
+ for(k=0;k<opts.length;k++){
+  on=d.followUp===opts[k][0];
+  cls=on?"on":"";
+  if(on && opts[k][0]==="follow") cls+=" fu-follow";
+  if(on && opts[k][0]==="urgent") cls+=" fu-urgent";
+  html+='<button type="button" data-i="'+i+'" data-follow="'+opts[k][0]+'" class="'+cls+'" aria-pressed="'+(on?"true":"false")+'">'+opts[k][1]+"</button>";
+ }
+ return html+"</div>";
+}
 function photosHTML(d, i){
  var html="", k, p, missing=!d.photos || !d.photos.length;
  html+='<div class="photoprompt'+(showErrors && missing?" bad":"")+'" id="photo'+i+'">';
@@ -573,6 +675,8 @@ function doorHTML(d, i){
  html+='<div class="dhead"><span class="dnum">#'+(i+1)+'</span>';
  html+='<span class="badge '+o+'">'+(o?esc(stLabel(o)):"Not scored")+"</span>";
  if(d.hazard) html+='<span class="hazpill">Safety hazard</span>';
+ if(d.followUp==="follow") html+='<span class="fupill follow">Follow-up</span>';
+ if(d.followUp==="urgent") html+='<span class="fupill urgent">Urgent</span>';
  html+='<span class="dtag" id="dtag'+i+'">'+esc(tagText(d))+"</span>";
  html+='<button type="button" class="btn sm" data-i="'+i+'" data-move="up"'+(i===0?" disabled":"")+">Up</button>";
  html+='<button type="button" class="btn sm" data-i="'+i+'" data-move="down"'+(i===S.doors.length-1?" disabled":"")+">Down</button>";
@@ -613,6 +717,9 @@ function doorHTML(d, i){
   html+='<label class="fl">Recommended repairs<textarea class="short" data-i="'+i+'" data-f="reco" placeholder="Repairs to schedule later">'+esc(d.reco)+"</textarea></label>";
  }
  html+='<label class="fl">Notes<textarea data-i="'+i+'" data-f="notes" placeholder="Anything else about this door">'+esc(d.notes)+"</textarea></label>";
+ html+='<div class="blocklab">Follow-up level</div>';
+ html+='<p class="tkey">Colors this row on the client report. None is plain. Follow-up is light yellow. Urgent is light pink.</p>';
+ html+=followHTML(d, i);
  html+=photosHTML(d, i);
  html+='<div class="bar"><button type="button" class="btn sm pri" data-addafter="'+i+'">Add next door</button></div>';
  html+="</div>";
@@ -706,6 +813,7 @@ function newDoor(from){
   parts:"",
   reco:"",
   notes:"",
+  followUp:"none",
   photos:[]
  };
 }
@@ -857,6 +965,14 @@ document.addEventListener("click", function(e){
   rerenderDoor(i);
   return;
  }
+ if(t.dataset.follow){
+  i=+t.dataset.i; d=S.doors[i];
+  if(!d) return;
+  d.followUp=t.dataset.follow;
+  save();
+  rerenderDoor(i);
+  return;
+ }
  if(t.dataset.del!=null){
   if(!confirm("Delete this door from the visit?")) return;
   S.doors.splice(+t.dataset.del, 1);
@@ -920,13 +1036,13 @@ function exportCSV(){
  rows.push([]);
  head=["Entry", "Floor", "Door ID / location", "Door type", "Pair or single"];
  for(c=0;c<CHECKS.length;c++) head.push(CHECKS[c].s);
- head.push("Overall", "Safety hazard", "Hazard description", "Work done", "Work performed", "Parts used", "Recommended repairs", "Notes", "Photo numbers");
+ head.push("Overall", "Safety hazard", "Hazard description", "Work done", "Work performed", "Parts used", "Recommended repairs", "Notes", "Follow-up level", "Photo numbers");
  rows.push(head);
  for(i=0;i<S.doors.length;i++){
   d=S.doors[i];
   row=[String(i+1), d.floor||"", d.id||"", TYPE_NAME[d.dtype]||"", LEAF_NAME[d.leaf]||""];
   for(c=0;c<CHECKS.length;c++) row.push(stLabel(d.checks[c]||""));
-  row.push(stLabel(overall(d)), yn(d.hazard), d.hazard===true?(d.hazardNote||""):"", yn(d.workDone), workLabel(d), d.workDone===true?(d.parts||""):"", d.reco||"", d.notes||"", photoIds(d));
+  row.push(stLabel(overall(d)), yn(d.hazard), d.hazard===true?(d.hazardNote||""):"", yn(d.workDone), workLabel(d), d.workDone===true?(d.parts||""):"", d.reco||"", d.notes||"", followName(d.followUp), photoIds(d));
   rows.push(row);
  }
  download(fileBase()+".csv", "\uFEFF"+rows.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n"), "text/csv;charset=utf-8");
@@ -968,6 +1084,7 @@ function exportObject(){
     workPerformed:workNames(d),
     partsUsed:d.workDone===true?(d.parts||""):"",
     recommendedRepairs:d.reco||"",
+    followUp:followName(d.followUp),
     notes:d.notes||"",
     photos:(d.photos||[]).map(function(p){ return {id:p.id, src:p.src}; })
    };
@@ -979,6 +1096,449 @@ function exportJSON(){
 }
 document.getElementById("csv").onclick=function(){ if(requireComplete()) exportCSV(); };
 document.getElementById("json").onclick=function(){ if(requireComplete()) exportJSON(); };
+
+var reportKind="";
+var clientPhotoOn=false;
+var CLIENT_FINDING=[
+ {Y:"The door closer needs attention.", P:"The door closer is not operating properly."},
+ {Y:"Hinges or pivots need attention.", P:"Hinges or pivots are loose."},
+ {Y:"Pull hardware needs attention.", P:"The door handle or pulls are loose."},
+ {Y:"The latch or strike needs attention.", P:"The door is not latching properly."},
+ {Y:"The door rubs or sits out of alignment.", P:"The door is rubbing and does not close properly."},
+ {Y:"The glass or panel shows wear.", P:"The glass or panel is damaged."},
+ {Y:"The exit device needs attention.", P:"The exit device is not operating properly."},
+ {Y:"The automatic operator needs attention.", P:"The automatic operator is not operating properly."}
+];
+var AREA_WORDS=[["hallway","Hallway doors"],["stairwell","Stair doors"],["stair","Stair doors"],["lobby","Lobby doors"],["entrance","Entry doors"],["entry","Entry doors"],["corridor","Corridor doors"],["restroom","Restroom doors"],["vestibule","Vestibule doors"]];
+
+function cap(s){
+ if(!s) return "";
+ return s.charAt(0).toUpperCase()+s.slice(1);
+}
+function ordinal(n){
+ var a=Math.abs(n), mod100=a%100, mod10=a%10, suf="th";
+ if(mod100<11 || mod100>13){
+  if(mod10===1) suf="st";
+  else if(mod10===2) suf="nd";
+  else if(mod10===3) suf="rd";
+ }
+ return a+suf;
+}
+function floorWords(floor){
+ var s=String(floor||"").trim(), n;
+ if(!s) return "";
+ n=parseInt(s, 10);
+ if(isNaN(n)) return "";
+ if(n===0) return "Ground floor";
+ if(n<0) return n===-1 ? "Basement" : "Lower level "+Math.abs(n);
+ return ordinal(n)+" floor";
+}
+function shortDate(s){
+ var dt, m, d, y;
+ if(!s) return "";
+ dt=new Date(s+"T12:00:00");
+ if(isNaN(dt.getTime())) return s;
+ m=dt.getMonth()+1;
+ d=dt.getDate();
+ y=String(dt.getFullYear()).slice(-2);
+ return m+"/"+d+"/"+y;
+}
+function shortClient(name){
+ return String(name||"").trim().replace(/,?\s+(LLP|L\.L\.P\.|LLC|L\.L\.C\.|Inc\.?|Corp\.?|Corporation|Company|Co\.)$/i, "").trim();
+}
+function shortSite(addr){
+ var line=String(addr||"").split(",")[0].trim();
+ if(!line) return "";
+ line=line.replace(/\b(Street|St\.|Avenue|Ave\.|Boulevard|Blvd\.|Road|Rd\.|Drive|Dr\.|Lane|Ln\.|Court|Ct\.)\b/gi, "");
+ line=line.replace(/\s+/g, " ").trim();
+ line=line.replace(/\bSouth\b/g, "S").replace(/\bNorth\b/g, "N").replace(/\bEast\b/g, "E").replace(/\bWest\b/g, "W");
+ return line;
+}
+function reportTitle(h){
+ var who=shortClient(h.client), where=shortSite(h.address), when=shortDate(h.date);
+ var mid=[who, where].filter(function(x){ return !!x; }).join(", ");
+ if(mid && when) return "Door Service Record \u2013 "+mid+" \u2013 "+when;
+ if(mid) return "Door Service Record \u2013 "+mid;
+ if(when) return "Door Service Record \u2013 "+when;
+ return "Door Service Record";
+}
+function splitSentences(raw){
+ var out=[], buf="", i, ch, next;
+ for(i=0;i<raw.length;i++){
+  ch=raw.charAt(i);
+  buf+=ch;
+  if(ch==="." || ch==="!" || ch==="?"){
+   next=raw.charAt(i+1);
+   if(next==="" || next===" " || next==="\n"){
+    out.push(buf.replace(/\s+/g, " ").trim());
+    buf="";
+    if(next===" ") i++;
+   }
+  }
+ }
+ if(buf.replace(/\s+/g, " ").trim()) out.push(buf.replace(/\s+/g, " ").trim());
+ return out;
+}
+function isInternalSentence(s){
+ if(/\$\s?\d|\b\d+\s*dollars\b/i.test(s)) return true;
+ if(/\b(hrs?|hours?|labor|labour|overtime)\b/i.test(s)) return true;
+ if(/\b(time\s*in|time\s*out|on site)\b/i.test(s)) return true;
+ if(/\b(internal|shop only|do not send|do not share|for the office)\b/i.test(s)) return true;
+ return false;
+}
+function isShorthand(s){
+ var t=String(s||"").replace(/\.+$/, "").replace(/\s+/g, " ").trim();
+ if(!t) return true;
+ if(/^(good|watch|fix now|n\/a|na|tbd|ok|adj|yes|no|g|y|p)$/i.test(t)) return true;
+ if(/^[A-Z0-9][A-Z0-9\-\/#]{1,}$/.test(t) && !/[a-z]/.test(t) && t.length<=12) return true;
+ return false;
+}
+function tidySentence(s){
+ s=String(s||"").replace(/\s+/g, " ").trim();
+ if(!s) return "";
+ if(!/[.!?]$/.test(s)) s+=".";
+ return s;
+}
+function clientSafe(s){
+ var raw=String(s||"").replace(/\s+/g, " ").trim(), parts, kept, i;
+ if(!raw) return "";
+ parts=splitSentences(raw);
+ kept=[];
+ for(i=0;i<parts.length;i++){
+  if(isInternalSentence(parts[i])) continue;
+  if(isShorthand(parts[i])) continue;
+  kept.push(parts[i]);
+ }
+ return tidySentence(kept.join(" "));
+}
+function typePhrase(d){
+ var kind=d.dtype==="glass"?"all glass":d.dtype==="hm"?"hollow metal":d.dtype==="wood"?"wood":d.dtype==="other"?"other":"";
+ var pair=d.leaf==="pair";
+ if(pair && kind) return "(pair, "+kind+")";
+ if(kind) return "("+kind+")";
+ if(pair) return "(pair)";
+ return "";
+}
+function placeHTML(d){
+ var floor=floorWords(d.floor);
+ var id=String(d.id||"").trim();
+ var loc=id||"Door";
+ var type=typePhrase(d), html="";
+ if(id && !/door/i.test(id)) loc=id+" door";
+ if(floor) html+=esc(floor)+" \u2013<br>";
+ html+=esc(loc);
+ if(type) html+=" "+esc(type);
+ return html;
+}
+function prosePlace(d){
+ var floor=floorWords(d.floor);
+ var id=String(d.id||"").trim();
+ var loc=id||"door";
+ if(id && !/door/i.test(id)) loc=id+" door";
+ loc=loc.charAt(0).toLowerCase()+loc.slice(1);
+ if(floor && loc.indexOf(floor.toLowerCase())===0) return loc;
+ return floor ? floor+" "+loc : loc;
+}
+function checkIssue(d, i){
+ var c=(d.checks||[])[i]||"";
+ return c==="Y" || c==="P";
+}
+function checkFix(d, i){
+ return (d.checks||[])[i]==="P";
+}
+function conditionText(d){
+ var note=clientSafe(d.notes), bits=[], i, c, hazard;
+ if(note && !isShorthand(note)){
+  if(d.hazard===true){
+   hazard=clientSafe(d.hazardNote);
+   if(hazard && note.toLowerCase().indexOf(hazard.replace(/\.+$/, "").toLowerCase())<0) return hazard+" "+note;
+   if(!hazard) return "A safety concern was found at this door. "+note;
+  }
+  return note;
+ }
+ bits=[];
+ if(d.hazard===true){
+  hazard=clientSafe(d.hazardNote);
+  if(hazard && !isShorthand(hazard)) bits.push(hazard);
+  else bits.push("A safety concern was found at this door.");
+ }
+ for(i=0;i<CHECKS.length;i++){
+  c=(d.checks||[])[i]||"";
+  if(c!=="Y" && c!=="P") continue;
+  if(CLIENT_FINDING[i] && CLIENT_FINDING[i][c]) bits.push(CLIENT_FINDING[i][c]);
+ }
+ if(!bits.length) return "No issues noted.";
+ return bits.join(" ");
+}
+function partsPhrase(p){
+ var s=clientSafe(p);
+ if(!s) return "";
+ s=s.replace(/\.+$/, "");
+ if(s.length>60) return "";
+ if(/\b(sku|part\s*#|p\/n)\b/i.test(s)) return "";
+ if(/^[A-Z0-9][A-Z0-9\-\/]{2,}$/.test(s)) return "";
+ return s.charAt(0).toLowerCase()+s.slice(1);
+}
+function workText(d){
+ var sentences, has, what, phrase, verb, parts, line;
+ if(d.workDone!==true){
+  if(checkIssue(d, 0)) return "Door and closer checked.";
+  return "Door checked.";
+ }
+ has=function(c){ return d.work && d.work.indexOf(c)>=0; };
+ sentences=[];
+ if(has("tightened")){
+  what=[];
+  if(checkIssue(d, 2)) what.push("pull hardware");
+  if(checkIssue(d, 1)) what.push("hinges and pivots");
+  if(checkIssue(d, 3)) what.push("the latch hardware");
+  if(!what.length) what.push("loose hardware");
+  phrase=what.join(" and ");
+  verb=phrase.indexOf(" and ")>=0 ? "were" : "was";
+  parts=partsPhrase(d.parts);
+  line=cap(phrase)+" "+verb+" tightened";
+  if(parts) line+=" and secured with "+parts;
+  sentences.push(line+".");
+ }
+ if(has("adjusted")){
+  if(checkIssue(d, 0)) sentences.push("The closer was adjusted.");
+  else if(checkIssue(d, 4)) sentences.push("The alignment was adjusted.");
+  else if(checkIssue(d, 7)) sentences.push("The automatic operator was adjusted.");
+  else sentences.push("The door was adjusted.");
+ }
+ if(has("replaced")){
+  if(checkIssue(d, 0)) sentences.push("The closer was replaced.");
+  else if(checkIssue(d, 5)) sentences.push("The glass was replaced.");
+  else if(checkIssue(d, 6)) sentences.push("The exit device was replaced.");
+  else sentences.push("Hardware was replaced.");
+ }
+ if(!sentences.length) return "Work was completed on this door.";
+ return sentences.join(" ");
+}
+function recoText(d){
+ var written=clientSafe(d.reco), notes, anyIssue=false, i, replaced;
+ if(written && !isShorthand(written)) return written;
+ notes=clientSafe(d.notes);
+ replaced=d.workDone===true && d.work && d.work.indexOf("replaced")>=0;
+ if(checkFix(d, 0) && !replaced) return "No adjustment corrects the closer; the closer needs replacement. A quote will follow.";
+ if(checkFix(d, 5) && !replaced) return "The glass is being evaluated for repair or replacement. We will report when the evaluation is complete.";
+ if((checkFix(d, 6) || checkFix(d, 7)) && !replaced) return "This needs repair or replacement. A quote will follow.";
+ for(i=0;i<CHECKS.length;i++) if(checkIssue(d, i)) anyIssue=true;
+ if(d.hazard===true) anyIssue=true;
+ if(d.hazard===true && d.workDone!==true) return "This needs to be corrected.";
+ if(d.workDone===true) return "Recheck at the next visit.";
+ if(!anyIssue && notes && /operat|no repair|properly|working/i.test(notes)) return "Operating properly; no repair needed.";
+ if(anyIssue || notes) return "No further action noted at this visit.";
+ return "No action needed.";
+}
+function serviceLine(){
+ var seen={}, count=0, only="", i, t, noun;
+ for(i=0;i<S.doors.length;i++){
+  t=S.doors[i].dtype;
+  if(!t || seen[t]) continue;
+  seen[t]=true;
+  only=t;
+  count++;
+ }
+ noun="Door";
+ if(count===1){
+  if(only==="glass") noun="Glass door";
+  else if(only==="hm") noun="Hollow metal door";
+  else if(only==="wood") noun="Wood door";
+ }
+ if(S.h.visit==="followup") return noun+" follow-up service";
+ return noun+" service and door condition survey";
+}
+function floorNums(doors){
+ var nums=[], seen={}, i, n;
+ for(i=0;i<doors.length;i++){
+  if(String(doors[i].floor||"").trim()==="") continue;
+  n=parseInt(doors[i].floor, 10);
+  if(isNaN(n) || seen[n]) continue;
+  seen[n]=true;
+  nums.push(n);
+ }
+ nums.sort(function(a, b){ return a-b; });
+ return nums;
+}
+function contiguousFloors(nums){
+ var i;
+ for(i=1;i<nums.length;i++) if(nums[i]!==nums[i-1]+1) return false;
+ return nums.length>1;
+}
+function joinAnd(nums){
+ var i, s;
+ if(nums.length<=1) return String(nums[0]==null?"":nums[0]);
+ if(nums.length===2) return nums[0]+" and "+nums[1];
+ s="";
+ for(i=0;i<nums.length-1;i++) s+=(i?", ":"")+nums[i];
+ return s+", and "+nums[nums.length-1];
+}
+function areaLabel(doors){
+ var best="", bestN=0, a, i, n, id;
+ for(a=0;a<AREA_WORDS.length;a++){
+  n=0;
+  for(i=0;i<doors.length;i++){
+   id=String(doors[i].id||"").toLowerCase();
+   if(id.indexOf(AREA_WORDS[a][0])>=0) n++;
+  }
+  if(n>bestN){ bestN=n; best=AREA_WORDS[a][1]; }
+ }
+ if(!best || bestN*2<doors.length) return "Doors";
+ return best;
+}
+function floorsOnPhrase(doors){
+ var nums=floorNums(doors);
+ if(!nums.length) return "";
+ if(nums.length===1) return "floor "+nums[0];
+ if(contiguousFloors(nums)) return "floors "+nums[0]+"\u2013"+nums[nums.length-1];
+ return "floors "+joinAnd(nums);
+}
+function floorsChecked(doors){
+ var nums=floorNums(doors), phrase, area;
+ if(!nums.length) phrase="Floors not entered";
+ else if(nums.length===1) phrase="Floor "+nums[0];
+ else if(contiguousFloors(nums)) phrase="Floors "+nums[0]+"\u2013"+nums[nums.length-1];
+ else phrase="Floors "+joinAnd(nums);
+ area=areaLabel(doors);
+ if(area!=="Doors") phrase+=" ("+area.toLowerCase()+")";
+ return phrase;
+}
+function scopeSentence(doors){
+ var area=areaLabel(doors), on=floorsOnPhrase(doors);
+ if(!on) return area+" on this visit were checked.";
+ return area+" on "+on+" were checked.";
+}
+function workSummary(doors){
+ var worked=[], i, d, allTighten=true, pulls=true, locker=true, line;
+ for(i=0;i<doors.length;i++){
+  d=doors[i];
+  if(d.workDone!==true) continue;
+  if(/quote will follow|needs replacement/i.test(recoText(d))) continue;
+  worked.push(d);
+ }
+ if(!worked.length) return "";
+ for(i=0;i<worked.length;i++){
+  d=worked[i];
+  if(!(d.work && d.work.length===1 && d.work[0]==="tightened")) allTighten=false;
+  if(!checkIssue(d, 2)) pulls=false;
+  if(!/thread locker/i.test(d.parts||"")) locker=false;
+ }
+ if(allTighten){
+  line=pulls ? "Pull hardware was tightened" : "Hardware was tightened";
+  if(locker) line+=" and secured with thread locker";
+  return line+". It will be rechecked at the next visit.";
+ }
+ return "Adjustments and repairs were made where needed. They will be rechecked at the next visit.";
+}
+function summaryWorthy(d){
+ var reco=recoText(d), cond=conditionText(d);
+ if(/quote will follow|being evaluated|we will report|needs replacement|needs to be corrected/i.test(reco)) return true;
+ if(reco==="Operating properly; no repair needed.") return true;
+ if(cond!=="No issues noted." && reco==="No further action noted at this visit.") return true;
+ return false;
+}
+function summaryBullet(d, num){
+ var where=prosePlace(d), cond=conditionText(d), reco=recoText(d);
+ var head="The "+where+" (Door "+num+") ";
+ if(reco==="Operating properly; no repair needed.") return head+"is operating properly; no repair is needed.";
+ if(/quote will follow/i.test(reco) && checkFix(d, 0)) return "The "+where+" (Door "+num+"): The closer cannot be corrected by adjustment and needs replacement. A quote will follow.";
+ if(reco && reco!=="No action needed.") return "The "+where+" (Door "+num+"): "+cond+" "+reco;
+ return "The "+where+" (Door "+num+"): "+cond;
+}
+function summaryItems(){
+ var doors=S.doors, items=[], work, i, line;
+ items.push(scopeSentence(doors));
+ work=workSummary(doors);
+ if(work) items.push(work);
+ for(i=0;i<doors.length;i++){
+  if(!summaryWorthy(doors[i])) continue;
+  line=summaryBullet(doors[i], i+1);
+  if(line) items.push(line);
+ }
+ if(items.length===1) items.push("No repairs are needed.");
+ return items;
+}
+function signatureLine(h){
+ var who=String(h.contact||"").trim(), when=shortDate(h.date);
+ if(who && when) return "Customer signature on site: "+who+", "+when;
+ if(who) return "Customer signature on site: "+who;
+ return "Customer signature on site:";
+}
+function clientDisclaimer(h){
+ var when=shortDate(h.date)||"this visit";
+ return "Door numbers match the door condition survey completed on site on "+when+". This record documents the service visit and is not a code inspection, certification, or NFPA 80 inspection report.";
+}
+function metaPair(k1, v1, k2, v2){
+ return "<tr><th>"+k1+'</th><td contenteditable="true">'+esc(v1||"")+"</td><th>"+k2+'</th><td contenteditable="true">'+esc(v2||"")+"</td></tr>";
+}
+function followRowClass(d){
+ if(d.followUp==="follow") return "fu-follow";
+ if(d.followUp==="urgent") return "fu-urgent";
+ return "";
+}
+function colorKeyHTML(){
+ return '<div class="cr-key"><span><i class="swatch"></i> No follow-up</span><span><i class="swatch follow"></i> Follow-up needed</span><span><i class="swatch urgent"></i> Urgent</span></div>';
+}
+function hasAnyPhoto(){
+ var i;
+ for(i=0;i<S.doors.length;i++){
+  if(S.doors[i].photos && S.doors[i].photos.length) return true;
+ }
+ return false;
+}
+function clientPhotosHTML(){
+ var html='<section class="cr-photos"><h2>Door photos</h2><div class="grid">', any=false, i, k, d, p, cap;
+ for(i=0;i<S.doors.length;i++){
+  d=S.doors[i];
+  for(k=0;k<(d.photos?d.photos.length:0);k++){
+   p=d.photos[k];
+   if(!p || !p.src) continue;
+   any=true;
+   cap="Door "+(i+1)+" \u2014 "+prosePlace(d);
+   html+='<figure><div class="frame"><img src="'+p.src+'" alt="'+esc(cap)+'"></div><figcaption>'+esc(cap)+"</figcaption></figure>";
+  }
+ }
+ if(!any) return "";
+ return html+"</div></section>";
+}
+function buildClientReport(){
+ var h=S.h, doors=S.doors, i, d, items, html, cls;
+ html='<article class="cr">';
+ html+='<table class="cr-brandbar"><tr><td class="mark"><img class="cr-logo" src="'+LOGO+'" alt="Midwest D-Vision Solutions"></td>';
+ html+='<td class="brand">Midwest D-Vision Solutions \u2013 Service Solutions</td></tr></table>';
+ html+='<h1 class="cr-title">'+esc(reportTitle(h))+"</h1>";
+ html+='<table class="cr-meta">';
+ html+=metaPair("Customer", h.client, "Call ID", h.so);
+ html+=metaPair("Site", h.address, "Visit date", shortDate(h.date));
+ html+=metaPair("Service", serviceLine(), "Technician", h.tech);
+ html+='<tr><th>Floors checked</th><td colspan="3" contenteditable="true">'+esc(floorsChecked(doors))+"</td></tr>";
+ html+="</table>";
+ items=summaryItems();
+ html+='<section class="cr-summary"><h2>Visit summary</h2><ul>';
+ for(i=0;i<items.length;i++) html+='<li contenteditable="true">'+esc(items[i])+"</li>";
+ html+="</ul></section>";
+ html+=colorKeyHTML();
+ html+='<div class="cr-doors-wrap"><table class="cr-doors"><colgroup><col style="width:8%"><col style="width:22%"><col style="width:24%"><col style="width:22%"><col style="width:24%"></colgroup>';
+ html+='<thead><tr><th>Door</th><th>Floor / location</th><th>Condition found</th><th>Work performed</th><th>Recommendation / status</th></tr></thead><tbody>';
+ for(i=0;i<doors.length;i++){
+  d=doors[i];
+  cls=followRowClass(d);
+  html+="<tr"+(cls?' class="'+cls+'"':"")+">";
+  html+='<td class="num">'+(i+1)+"</td>";
+  html+='<td contenteditable="true">'+placeHTML(d)+"</td>";
+  html+='<td contenteditable="true">'+esc(conditionText(d))+"</td>";
+  html+='<td contenteditable="true">'+esc(workText(d))+"</td>";
+  html+='<td contenteditable="true">'+esc(recoText(d))+"</td>";
+  html+="</tr>";
+ }
+ html+="</tbody></table></div>";
+ html+='<div class="cr-sign" contenteditable="true">'+esc(signatureLine(h))+"</div>";
+ html+='<p class="cr-disc" contenteditable="true">'+esc(clientDisclaimer(h))+"</p>";
+ html+='<p class="cr-foot">Midwest D-Vision Solutions \u2013 Service Solutions \u2022 Donald Steffenson, Director of Service Solutions \u2022 C: 385-459-1424 \u2022 donalds@mwdsutah.com</p>';
+ html+="</article>";
+ document.getElementById("rbody").innerHTML=html;
+}
 
 function table(headers, rows, widths){
  var cols="", head, body, h, r, c;
@@ -1089,6 +1649,7 @@ function dlogHTML(d, i){
  lines.push("<b>Work:</b> "+esc(workLabel(d)||"None recorded"));
  lines.push("<b>Parts:</b> "+esc(d.workDone===true && String(d.parts||"").trim()?d.parts:"None"));
  lines.push("<b>Recommended:</b> "+esc(String(d.reco||"").trim()||"None"));
+ lines.push("<b>Follow-up:</b> "+esc(followName(d.followUp)));
  if(String(d.notes||"").trim()) lines.push("<b>Notes:</b> "+esc(d.notes));
  return '<div class="'+dlogClass(d)+'" contenteditable="true">'+lines.join("<br>")+"</div>";
 }
@@ -1253,20 +1814,70 @@ function requireComplete(){
  focusFirstIssue();
  return false;
 }
+function enterReport(kind){
+ var tip=document.getElementById("rtip"), photoBtn=document.getElementById("photos"), kindEl=document.getElementById("rkind");
+ reportKind=kind;
+ document.body.classList.add("showreport");
+ document.body.classList.toggle("clientview", kind==="client");
+ if(kind==="client"){
+  if(kindEl) kindEl.textContent="Client copy";
+  if(tip) tip.textContent="Tap any wording to edit it, then Print / Save as PDF.";
+  if(photoBtn){
+   photoBtn.hidden=!hasAnyPhoto();
+   photoBtn.classList.remove("on");
+   photoBtn.setAttribute("aria-pressed", "false");
+   photoBtn.textContent="Include photos";
+  }
+ }else{
+  if(kindEl) kindEl.textContent="Internal record";
+  if(tip) tip.textContent="Shop copy. Times, scores, parts, and notes stay on this one.";
+  if(photoBtn) photoBtn.hidden=true;
+ }
+ window.scrollTo(0, 0);
+}
 function openReport(){
  var c;
  if(!requireComplete()) return;
  c=counts();
  if(c.U){
-  if(!confirm(c.U+" door"+(c.U===1?" is":"s are")+" not scored yet. Show the report anyway?")) return;
+  if(!confirm(c.U+" door"+(c.U===1?" is":"s are")+" not scored yet. Show the internal record anyway?")) return;
  }
  buildReport();
- document.body.classList.add("showreport");
- window.scrollTo(0, 0);
+ enterReport("internal");
+}
+function openClientReport(){
+ var c;
+ if(!requireComplete()) return;
+ c=counts();
+ if(c.U){
+  if(!confirm(c.U+" door"+(c.U===1?" is":"s are")+" not scored yet. Show the client report anyway?")) return;
+ }
+ clientPhotoOn=false;
+ buildClientReport();
+ enterReport("client");
 }
 document.getElementById("rep").onclick=openReport;
-document.getElementById("back").onclick=function(){ document.body.classList.remove("showreport"); };
+document.getElementById("clientrep").onclick=openClientReport;
+document.getElementById("back").onclick=function(){
+ document.body.classList.remove("showreport", "clientview");
+ reportKind="";
+};
 document.getElementById("print").onclick=function(){ window.print(); };
+document.getElementById("photos").onclick=function(){
+ var btn, old, html, root;
+ if(reportKind!=="client") return;
+ clientPhotoOn=!clientPhotoOn;
+ btn=document.getElementById("photos");
+ btn.classList.toggle("on", clientPhotoOn);
+ btn.setAttribute("aria-pressed", clientPhotoOn?"true":"false");
+ btn.textContent=clientPhotoOn?"Photos on":"Include photos";
+ old=document.querySelector("#rbody .cr-photos");
+ if(old) old.remove();
+ if(!clientPhotoOn) return;
+ html=clientPhotosHTML();
+ root=document.querySelector("#rbody .cr");
+ if(html && root) root.insertAdjacentHTML("beforeend", html);
+};
 window.addEventListener("beforeprint", function(){
  if(document.body.classList.contains("showreport")) return;
  if(!formIssues().length) buildReport();
@@ -1291,7 +1902,7 @@ else document.getElementById("saved").textContent="Saves on this iPad automatica
 <script>
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}
 if(window.caches){
- caches.open("door-survey-v3").then(function(c){ return c.addAll(["./service.html","./service.webmanifest"]); }).catch(function(){});
+ caches.open("door-survey-v4").then(function(c){ return c.addAll(["./service.html","./service.webmanifest"]); }).catch(function(){});
 }
 </script>
 </body>
